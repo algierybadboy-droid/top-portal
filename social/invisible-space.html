@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Невидимый пробел скопировать — пустой символ для ВК, Телеграм и Инстаграм | TOP-PORTAL</title>
+  <meta name="description" content="Скопируйте невидимый пробел (пустой символ Брайля) в один клик для красной строки, пустых сообщений, ников и оформления постов в ВК, Telegram, TikTok и Instagram.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .space-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .s-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .s-card h3 { font-size: 16px; margin-bottom: 4px; }
+    .s-card p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .btn { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; }
+    .btn:hover { background: var(--primary-hover); }
+    .btn.copied { background: #16a34a; }
+    .test-area { width: 100%; min-height: 90px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; margin-top: 8px; }
+    .related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .related-links a { background: var(--bg); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; text-decoration: none; color: var(--text); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="container">
+    <h1>Невидимый пробел — скопировать пустой символ</h1>
+    <p class="subtitle">Нажмите на кнопку ниже, чтобы скопировать пустой символ Unicode для красивых абзацев, пустых никнеймов или пустых сообщений в соцсетях.</p>
+
+    <div class="tool-box">
+      <div class="space-cards">
+        <div class="s-card">
+          <h3>Стандартный невидимый символ</h3>
+          <p>Символ Брайля (U+2800). Идеально подходит для абзацев в Instagram, Telegram и пустых ников.</p>
+          <button class="btn copy-space" data-char="⠀">Скопировать символ</button>
+        </div>
+        <div class="s-card">
+          <h3>Узкий невидимый пробел</h3>
+          <p>Символ нулевой ширины (U+200B). Подходит для обхода ограничений в комментариях и статусах ВК.</p>
+          <button class="btn copy-space" data-char="​">Скопировать узкий</button>
+        </div>
+        <div class="s-card">
+          <h3>Красная строка (4 пробела)</h3>
+          <p>Готовый отступ из четырех невидимых символов для оформления красивого начала абзаца.</p>
+          <button class="btn copy-space" data-char="⠀⠀⠀⠀">Скопировать отступ</button>
+        </div>
+      </div>
+
+      <label style="font-size:14px;font-weight:600;">Поле для проверки вставки (вставьте сюда через Ctrl+V):</label>
+      <textarea class="test-area" placeholder="Нажмите сюда и вставьте скопированный невидимый символ, чтобы убедиться, что он работает..."></textarea>
+    </div>
+
+    <div id="promo-slot"></div>
+
+    <article class="seo-text">
+      <h2>Зачем нужен невидимый символ в соцсетях</h2>
+      <p>Социальные сети и мессенджеры (ВКонтакте, Telegram, Instagram, TikTok, WhatsApp) автоматически удаляют обычные пробелы в начале строки и склеивают пустые абзацы. Невидимый пробел Unicode выглядит как пустое место, но воспринимается системами как полноценная буква — это позволяет делать аккуратные отступы, пустые строчки в описании профиля, пустые имена и отправлять пустые сообщения.</p>
+
+      <h2 style="margin-top: 20px;">Другие полезные инструменты</h2>
+      <div class="related-links">
+        <a href="../social/fonts.html">Генератор красивых шрифтов</a>
+        <a href="../text/counter.html">Подсчет символов и слов</a>
+        <a href="../text/translit.html">Перевод текста в транслит</a>
+      </div>
+    </article>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../assets/layout.js"></script>
+  <script>
+    document.querySelectorAll(".copy-space").forEach(btn => {
+      btn.addEventListener("click", () => {
+        navigator.clipboard.writeText(btn.dataset.char);
+        const orig = btn.textContent;
+        btn.textContent = "Скопировано в буфер ✓";
+        btn.classList.add("copied");
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>
