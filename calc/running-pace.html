@@ -200,3 +200,31 @@
       const fullKms = Math.min(Math.floor(dist), 50);
       for (let km = 1; km <= fullKms; km++) {
         const tr = document.createElement("tr");
+        tr.innerHTML = <td>${km} км</td><td>${formatHMS(km * paceSec)}</td>;
+tbody.appendChild(tr);
+}
+if (dist > fullKms && dist <= 50 && paceSec > 0) {
+const tr = document.createElement("tr");
+tr.innerHTML = <td>${dist.toFixed(2)} км (Финиш)</td><td><strong>${formatHMS(totalTimeSec)}</strong></td>;
+tbody.appendChild(tr);
+}
+}
+document.querySelectorAll("#modeTabs .mode-btn").forEach(btn => {
+btn.addEventListener("click", () => {
+document.querySelectorAll("#modeTabs .mode-btn").forEach(b => b.classList.remove("active"));
+btn.classList.add("active");
+currentMode = btn.dataset.mode;
+document.getElementById("distBlock").style.display = currentMode === "dist" ? "none" : "block";
+document.getElementById("timeBlock").style.display = currentMode === "time" ? "none" : "block";
+document.getElementById("paceBlock").style.display = currentMode === "pace" ? "none" : "block";
+updateCalc();
+});
+});
+document.querySelectorAll(".preset-btn").forEach(btn => {
+btn.addEventListener("click", () => {
+distInput.value = btn.dataset.km;
+updateCalc();
+});
+});
+[distInput, tHours, tMins, tSecs, pMins, pSecs].forEach(el => el.addEventListener("input", updateCalc));
+updateCalc();
