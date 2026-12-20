@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Подсчет символов и слов онлайн — счетчик знаков с пробелами и без | TOP-PORTAL</title>
+  <meta name="description" content="Бесплатный онлайн счетчик символов, букв, слов и строк в тексте. Мгновенный подсчет знаков с пробелами, без пробелов и времени чтения без регистрации.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; text-align: center;
+    }
+    .stat-num { font-size: 24px; font-weight: 800; color: var(--primary); display: block; }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .text-area {
+      width: 100%; min-height: 220px; padding: 14px; font-size: 16px;
+      border: 2px solid var(--border); border-radius: var(--radius);
+      resize: vertical; outline: none; font-family: inherit; line-height: 1.5;
+    }
+    .text-area:focus { border-color: var(--primary); }
+    .btn-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 8px;
+      padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .related-links a {
+      background: var(--bg); border: 1px solid var(--border); padding: 8px 14px;
+      border-radius: 8px; text-decoration: none; color: var(--text); font-size: 14px;
+    }
+    .related-links a:hover { border-color: var(--primary); color: var(--primary); }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <h1>Подсчет символов и слов онлайн</h1>
+    <p class="subtitle">Вставьте или напечатайте текст ниже — счетчик мгновенно покажет точное количество знаков с пробелами, без пробелов, слов и строк.</p>
+
+    <div class="tool-box">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-num" id="withSpaces">0</span>
+          <span class="stat-label">Символов с пробелами</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="noSpaces">0</span>
+          <span class="stat-label">Без пробелов</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="wordsCount">0</span>
+          <span class="stat-label">Слов</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="linesCount">0</span>
+          <span class="stat-label">Строк</span>
+        </div>
+      </div>
+
+      <textarea id="inputText" class="text-area" placeholder="Вставьте ваш текст сюда..."></textarea>
+
+      <div class="btn-row">
+        <button class="btn" id="copyBtn">Скопировать текст</button>
+        <button class="btn btn-outline" id="clearBtn">Очистить поле</button>
+      </div>
+    </div>
+
+    <!-- Баннер 300x250 -->
+    <div id="promo-slot"></div>
+
+    <article class="seo-text">
+      <h2>Зачем нужен онлайн-счетчик символов и слов</h2>
+      <p>Точный подсчет количества знаков необходим при написании постов для социальных сетей (ВКонтакте, Telegram, Instagram), заполнении мета-тегов Title и Description для SEO, подготовке студенческих работ, а также при сдаче текстов копирайтерами и рерайтерами.</p>
+
+      <h2>Какие лимиты символов действуют в популярных соцсетях</h2>
+      <p>• <strong>Telegram:</strong> до 4096 символов в обычном сообщении и до 1024 символов в подписи к фото или видео.<br>
+         • <strong>ВКонтакте:</strong> до 16 384 знаков в записи на стене.<br>
+         • <strong>SEO Title и Description:</strong> оптимальная длина заголовка для поиска — 50–65 символов, описания — 140–160 символов с пробелами.</p>
+
+      <h2>Частые вопросы (FAQ)</h2>
+      <p><strong>Сохраняется ли мой текст на сервере?</strong><br>
+      Нет. Весь подсчет выполняется прямо в вашем браузере на JavaScript. Текст никуда не отправляется и нигде не сохраняется.</p>
+
+      <h2 style="margin-top: 20px;">Другие полезные инструменты</h2>
+      <div class="related-links">
+        <a href="../social/fonts.html">Генератор красивых шрифтов</a>
+        <a href="../generators/password.html">Генератор надежных паролей</a>
+        <a href="../calc/self-employed.html">Калькулятор самозанятого</a>
+      </div>
+    </article>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../assets/layout.js"></script>
+  <script>
+    const input = document.getElementById("inputText");
+    const withSpaces = document.getElementById("withSpaces");
+    const noSpaces = document.getElementById("noSpaces");
+    const wordsCount = document.getElementById("wordsCount");
+    const linesCount = document.getElementById("linesCount");
+
+    function updateStats() {
+      const val = input.value;
+      withSpaces.textContent = val.length;
+      noSpaces.textContent = val.replace(/\s/g, "").length;
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      wordsCount.textContent = words;
+      linesCount.textContent = val ? val.split(/\r\n|\r|\n/).length : 0;
+    }
+
+    input.addEventListener("input", updateStats);
+
+    document.getElementById("copyBtn").addEventListener("click", function() {
+      if (!input.value) return;
+      navigator.clipboard.writeText(input.value);
+      const orig = this.textContent;
+      this.textContent = "Скопировано ✓";
+      setTimeout(() => this.textContent = orig, 1500);
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", function() {
+      input.value = "";
+      updateStats();
+      input.focus();
+    });
+  </script>
+</body>
+</html>
