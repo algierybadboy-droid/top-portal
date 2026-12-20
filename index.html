@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOP-PORTAL — Бесплатные онлайн-утилиты, генераторы и калькуляторы</title>
+  <meta name="description" content="Полезные онлайн-инструменты: генераторы шрифтов и никнеймов, работа с текстом, калькуляторы и генераторы паролей бесплатно и без регистрации.">
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <h1>Полезные онлайн-инструменты</h1>
+    <p class="subtitle">Быстрые бесплатные утилиты для работы с текстом, соцсетями и расчетами прямо в браузере.</p>
+
+    <div class="search-box">
+      <input type="text" id="toolSearch" placeholder="Найти инструмент (например: шрифты, символы, пароль, калькулятор)...">
+    </div>
+
+    <div class="grid" id="toolsGrid">
+      <a href="./social/fonts.html" class="card" data-category="social">
+        <span class="card-tag">Соцсети</span>
+        <h3>Генератор красивых шрифтов</h3>
+        <p>Необычные шрифты и символы для никнеймов и постов в Telegram и ВК.</p>
+      </a>
+
+      <a href="./text/counter.html" class="card" data-category="text">
+        <span class="card-tag">Текст</span>
+        <h3>Подсчет символов и слов</h3>
+        <p>Точный счетчик знаков с пробелами, без пробелов и количества слов онлайн.</p>
+      </a>
+
+      <a href="./generators/password.html" class="card" data-category="generators">
+        <span class="card-tag">Генератор</span>
+        <h3>Генератор надежных паролей</h3>
+        <p>Создание сложных случайных паролей нужной длины в один клик.</p>
+      </a>
+
+      <a href="./calc/self-employed.html" class="card" data-category="calc">
+        <span class="card-tag">Калькулятор</span>
+        <h3>Калькулятор самозанятого</h3>
+        <p>Расчет налога 4% и 6% и суммы, которую нужно выставить клиенту.</p>
+      </a>
+    </div>
+
+    <div id="promo-slot"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="./assets/layout.js"></script>
+  <script>
+    document.getElementById("toolSearch").addEventListener("input", function(e) {
+      const q = e.target.value.toLowerCase();
+      document.querySelectorAll("#toolsGrid .card").forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(q) ? "flex" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
