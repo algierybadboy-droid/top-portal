@@ -11,10 +11,11 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="container header-inner">
         <a href="${root}index.html" class="logo">TOP-PORTAL</a>
         <nav>
-          <a href="${root}index.html#social">Соцсети</a>
-          <a href="${root}index.html#text">Текст</a>
-          <a href="${root}index.html#calc">Калькуляторы</a>
-          <a href="${root}index.html#generators">Генераторы</a>
+          <a href="${root}index.html" data-filter="all">Все</a>
+          <a href="${root}index.html#social" data-filter="social">Соцсети</a>
+          <a href="${root}index.html#text" data-filter="text">Текст</a>
+          <a href="${root}index.html#calc" data-filter="calc">Калькуляторы</a>
+          <a href="${root}index.html#generators" data-filter="generators">Генераторы</a>
         </nav>
       </div>
     `;
