@@ -10,7 +10,7 @@
     .qr-inp { width: 100%; padding: 13px; font-size: 16px; border: 2px solid var(--border); border-radius: 10px; margin-bottom: 14px; outline: none; }
     .qr-inp:focus { border-color: var(--primary); }
     .qr-box { display: flex; flex-direction: column; align-items: center; gap: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
-    #qrcode { background: #fff; padding: 12px; border-radius: 8px; }
+    #qrcode { background: #fff; padding: 12px; border-radius: 8px; min-height: 244px; display: flex; align-items: center; justify-content: center; }
     .btn { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 11px 20px; font-size: 15px; font-weight: 600; cursor: pointer; }
     .btn:hover { background: var(--primary-hover); }
     .related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
@@ -46,24 +46,28 @@
   </main>
   <footer id="site-footer"></footer>
   <script src="../assets/layout.js"></script>
-  <script src="https://cloudflare.com"></script>
+  <script src="../assets/qrcode.min.js"></script>
   <script>
     const qrBox = document.getElementById("qrcode");
     const qrInput = document.getElementById("qrText");
-    let qr = new QRCode(qrBox, { text: qrInput.value, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+    let timer;
+    let qr = new QRCode(qrBox, { text: qrInput.value, width: 220, height: 220 });
 
     qrInput.addEventListener("input", () => {
-      const val = qrInput.value.trim() || " ";
-      qr.clear();
-      qr.makeCode(val);
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        qr.makeCode(qrInput.value.trim() || "https://top-portal.site");
+      }, 300);
     });
 
-    document.getElementById("dlBtn").addEventListener("click", () => {
-      const canvas = qrBox.querySelector("canvas");
+    document.getElementById("dlBtn").addEventListener("click", async () => {
       const img = qrBox.querySelector("img");
+      if (!img) return;
+      const res = await fetch(img.src);
+      const blob = await res.blob();
       const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
       link.download = "qrcode.png";
-      link.href = canvas ? canvas.toDataURL("image/png") : img.src;
       link.click();
     });
   </script>
