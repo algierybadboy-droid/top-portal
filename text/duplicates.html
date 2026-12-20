@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Удаление дубликатов строк онлайн — убрать повторы в тексте и списке | TOP-PORTAL</title>
+  <meta name="description" content="Бесплатный онлайн-инструмент для удаления дубликатов строк и повторяющихся слов в тексте. Очистка списков, сортировка по алфавиту и удаление пустых строк в один клик.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .checks { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .checks label {
+      display: flex; align-items: center; gap: 7px; font-size: 13px;
+      background: var(--bg); padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border); cursor: pointer;
+    }
+    .io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 680px) { .io-grid { grid-template-columns: 1fr; } }
+    .text-area {
+      width: 100%; min-height: 210px; padding: 14px; font-size: 15px;
+      border: 2px solid var(--border); border-radius: var(--radius);
+      resize: vertical; outline: none; font-family: inherit; line-height: 1.5;
+    }
+    .text-area:focus { border-color: var(--primary); }
+    .text-area[readonly] { background: var(--bg); }
+    .stat-bar {
+      margin-top: 12px; font-size: 14px; color: var(--muted);
+      display: flex; gap: 16px; flex-wrap: wrap;
+    }
+    .stat-bar strong { color: var(--primary); }
+    .btn-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 8px;
+      padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn.copied { background: #16a34a; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .related-links a {
+      background: var(--bg); border: 1px solid var(--border); padding: 8px 14px;
+      border-radius: 8px; text-decoration: none; color: var(--text); font-size: 14px;
+    }
+    .related-links a:hover { border-color: var(--primary); color: var(--primary); }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <h1>Удаление дубликатов строк онлайн</h1>
+    <p class="subtitle">Вставьте список, таблицу или текст — инструмент мгновенно уберет повторяющиеся строки или слова и оставит только уникальные значения.</p>
+
+    <div class="tool-box">
+      <div class="checks">
+        <label><input type="checkbox" id="ignoreCase" checked> Не учитывать регистр (А = а)</label>
+        <label><input type="checkbox" id="trimLines" checked> Убирать пробелы по краям</label>
+        <label><input type="checkbox" id="removeEmpty" checked> Удалять пустые строки</label>
+        <label><input type="checkbox" id="sortAlpha"> Сортировать по алфавиту</label>
+        <label><input type="checkbox" id="wordMode"> Удалять дубли слов (а не строк)</label>
+      </div>
+
+      <div class="io-grid">
+        <textarea id="srcText" class="text-area" placeholder="Вставьте список строк сюда (каждый элемент с новой строки)..."></textarea>
+        <textarea id="outText" class="text-area" readonly placeholder="Здесь появится очищенный список без дублей..."></textarea>
+      </div>
+
+      <div class="stat-bar">
+        <span>Исходно: <strong id="origCount">0</strong></span>
+        <span>Уникальных: <strong id="uniqCount">0</strong></span>
+        <span>Удалено дублей: <strong id="removedCount">0</strong></span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="copyBtn">Скопировать результат</button>
+        <button class="btn btn-outline" id="clearBtn">Очистить</button>
+      </div>
+    </div>
+
+    <!-- Баннер 300x250 -->
+    <div id="promo-slot"></div>
+
+    <article class="seo-text">
+      <h2>Зачем нужно удаление повторяющихся строк и слов</h2>
+      <p>При работе с базами данных, списками ключевых слов для рекламы, выгрузками из Excel, списками ссылок или email-адресов часто возникают дубли. Ручной поиск повторов занимает много времени, тогда как онлайн-очистка дубликатов обрабатывает тысячи строк за доли секунды прямо в браузере.</p>
+
+      <h2>Возможности инструмента</h2>
+      <p>• <strong>Режим списка и режим слов:</strong> по умолчанию инструмент сравнивает целые строки, но при включении галочки «Удалять дубли слов» очистит сплошной текст от повторяющихся слов.<br>
+         • <strong>Гибкая фильтрация:</strong> можно игнорировать разницу между заглавными и строчными буквами, автоматически удалять пустые строки и выстроить результат по алфавиту.</p>
+
+      <h2 style="margin-top: 20px;">Другие полезные инструменты</h2>
+      <div class="related-links">
+        <a href="../text/counter.html">Подсчет символов и слов</a>
+        <a href="../text/translit.html">Перевод текста в транслит</a>
+        <a href="../generators/password.html">Генератор надежных паролей</a>
+      </div>
+    </article>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../assets/layout.js"></script>
+  <script>
+    const src = document.getElementById("srcText");
+    const out = document.getElementById("outText");
+    const origCount = document.getElementById("origCount");
+    const uniqCount = document.getElementById("uniqCount");
+    const removedCount = document.getElementById("removedCount");
+
+    function processText() {
+      const raw = src.value;
+      if (!raw) {
+        out.value = "";
+        origCount.textContent = "0";
+        uniqCount.textContent = "0";
+        removedCount.textContent = "0";
+        return;
+      }
+
+      const ignoreCase = document.getElementById("ignoreCase").checked;
+      const trimLines = document.getElementById("trimLines").checked;
+      const removeEmpty = document.getElementById("removeEmpty").checked;
+      const sortAlpha = document.getElementById("sortAlpha").checked;
+      const wordMode = document.getElementById("wordMode").checked;
+
+      let items = wordMode ? raw.split(/\s+/) : raw.split(/\r\n|\r|\n/);
+      if (trimLines) items = items.map(s => s.trim());
+      if (removeEmpty) items = items.filter(s => s.length > 0);
+
+      const total = items.length;
+      const seen = new Set();
+      const unique = [];
+
+      for (const item of items) {
+        const key = ignoreCase ? item.toLowerCase() : item;
+        if (!seen.has(key)) {
+          seen.add(key);
+          unique.push(item);
+        }
+      }
+
+      if (sortAlpha) {
+        unique.sort((a, b) => a.localeCompare(b, "ru", { sensitivity: "base" }));
+      }
+
+      out.value = unique.join(wordMode ? " " : "\n");
+      origCount.textContent = total;
+      uniqCount.textContent = unique.length;
+      removedCount.textContent = total - unique.length;
+    }
+
+    src.addEventListener("input", processText);
+    ["ignoreCase", "trimLines", "removeEmpty", "sortAlpha", "wordMode"].forEach(id => {
+      document.getElementById(id).addEventListener("change", processText);
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", function() {
+      if (!out.value) return;
+      navigator.clipboard.writeText(out.value);
+      this.textContent = "Скопировано ✓";
+      this.classList.add("copied");
+      setTimeout(() => {
+        this.textContent = "Скопировать результат";
+        this.classList.remove("copied");
+      }, 1500);
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      src.value = "";
+      processText();
+      src.focus();
+    });
+  </script>
+</body>
+</html>
