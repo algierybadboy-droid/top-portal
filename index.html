@@ -15,7 +15,7 @@
     <p class="subtitle">Быстрые бесплатные утилиты для работы с текстом, соцсетями и расчетами прямо в браузере.</p>
 
     <div class="search-box">
-      <input type="text" id="toolSearch" placeholder="Найти инструмент (например: шрифты, символы, пароль, калькулятор)...">
+      <input type="text" id="toolSearch" placeholder="Найти инструмент (например: шрифты, транслит, дубликаты, пароль, калькулятор)...">
     </div>
 
     <div class="grid" id="toolsGrid">
@@ -29,6 +29,18 @@
         <span class="card-tag">Текст</span>
         <h3>Подсчет символов и слов</h3>
         <p>Точный счетчик знаков с пробелами, без пробелов и количества слов онлайн.</p>
+      </a>
+
+      <a href="./text/translit.html" class="card" data-category="text">
+        <span class="card-tag">Текст</span>
+        <h3>Перевод текста в транслит</h3>
+        <p>Транслитерация кириллицы в латиницу по ГОСТ и генератор ЧПУ-ссылок (URL).</p>
+      </a>
+
+      <a href="./text/duplicates.html" class="card" data-category="text">
+        <span class="card-tag">Текст</span>
+        <h3>Удаление дубликатов строк</h3>
+        <p>Быстрая очистка списков и текста от повторяющихся строк и слов онлайн.</p>
       </a>
 
       <a href="./generators/password.html" class="card" data-category="generators">
@@ -50,6 +62,25 @@
   <footer id="site-footer"></footer>
   <script src="./assets/layout.js"></script>
   <script>
+    function applyFilter(cat) {
+      document.querySelectorAll("#toolsGrid .card").forEach(card => {
+        if (!cat || cat === "all") {
+          card.style.display = "flex";
+        } else {
+          card.style.display = card.dataset.category === cat ? "flex" : "none";
+        }
+      });
+    }
+
+    window.addEventListener("hashchange", () => {
+      const cat = location.hash.replace("#", "");
+      applyFilter(cat || "all");
+    });
+
+    if (location.hash) {
+      applyFilter(location.hash.replace("#", ""));
+    }
+
     document.getElementById("toolSearch").addEventListener("input", function(e) {
       const q = e.target.value.toLowerCase();
       document.querySelectorAll("#toolsGrid .card").forEach(card => {
