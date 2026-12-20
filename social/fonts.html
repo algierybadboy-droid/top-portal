@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор красивых шрифтов онлайн — для никнеймов, ВК и Телеграм | TOP-PORTAL</title>
+  <meta name="description" content="Бесплатный генератор красивых шрифтов и необычных символов онлайн. Сделайте стильный шрифт для ника, статуса или поста в Telegram, ВК и играх в один клик.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .font-input {
+      width: 100%; padding: 14px 16px; font-size: 17px;
+      border: 2px solid var(--border); border-radius: var(--radius);
+      margin-bottom: 18px; outline: none; transition: 0.15s;
+    }
+    .font-input:focus { border-color: var(--primary); }
+    .font-list { display: flex; flex-direction: column; gap: 10px; }
+    .font-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 16px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .font-preview { font-size: 18px; word-break: break-all; color: var(--text); }
+    .font-label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 2px; }
+    .copy-btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 8px;
+      padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+      white-space: nowrap; transition: 0.15s;
+    }
+    .copy-btn:hover { background: var(--primary-hover); }
+    .copy-btn.copied { background: #16a34a; }
+    .related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .related-links a {
+      background: var(--bg); border: 1px solid var(--border); padding: 8px 14px;
+      border-radius: 8px; text-decoration: none; color: var(--text); font-size: 14px;
+    }
+    .related-links a:hover { border-color: var(--primary); color: var(--primary); }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <h1>Генератор красивых шрифтов онлайн</h1>
+    <p class="subtitle">Введите текст или никнейм на русском или английском языке — инструмент мгновенно создаст стильные варианты для копирования.</p>
+
+    <div class="tool-box">
+      <input type="text" id="textInput" class="font-input" placeholder="Введите ваш текст или никнейм..." value="TOP-PORTAL">
+      <div class="font-list" id="fontResults"></div>
+    </div>
+
+    <!-- Твой баннер 300x250 -->
+    <div id="promo-slot"></div>
+
+    <article class="seo-text">
+      <h2>Как сделать красивый шрифт для ника и соцсетей</h2>
+      <p>Необычные шрифты позволяют выделить профиль в Telegram, ВКонтакте, TikTok, Instagram или игровых платформах (Standoff 2, PUBG, Brawl Stars, Minecraft). Наш онлайн-генератор преобразует обычные буквы в специальные символы стандарта Unicode, которые корректно отображаются на большинстве смартфонов и компьютеров без установки дополнительных программ.</p>
+
+      <h2>Как пользоваться генератором</h2>
+      <p>1. Введите нужное слово, имя или фразу в поле ввода выше.<br>
+         2. Выберите понравившийся стиль из списка (жирный, курсив, готический, печатная машинка, шрифты в кружочках или декоративные рамки).<br>
+         3. Нажмите кнопку «Скопировать» справа и вставьте готовый текст в описание профиля, никнейм или пост.</p>
+
+      <h2>Частые вопросы (FAQ)</h2>
+      <p><strong>Почему не все русские буквы меняют начертание?</strong><br>
+      В международном стандарте Unicode большинство математических и готических алфавитов создано только для латиницы (английских букв). Для кириллицы мы добавили стили с декоративными рамками, подчеркиваниями, зачеркиванием и символами по краям.</p>
+
+      <p><strong>Бесплатно ли использование шрифтов?</strong><br>
+      Да, все стили и символы на TOP-PORTAL доступны абсолютно бесплатно и без ограничений по количеству генераций.</p>
+
+      <h2 style="margin-top: 20px;">Другие полезные инструменты</h2>
+      <div class="related-links">
+        <a href="../text/counter.html">Подсчет символов и слов</a>
+        <a href="../generators/password.html">Генератор паролей</a>
+        <a href="../calc/self-employed.html">Калькулятор самозанятого</a>
+      </div>
+    </article>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../assets/layout.js"></script>
+  <script>
+    const baseLatin = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+    const unicodeMaps = [
+      { name: "Жирный с засечками (Bold)", chars: "𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗" },
+      { name: "Жирный без засечек (Sans Bold)", chars: "𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟕𝟖𝟗" },
+      { name: "Курсив жирный (Bold Italic)", chars: "𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛0123456789" },
+      { name: "Рукописный (Script Bold)", chars: "𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃0123456789" },
+      { name: "Готический (Fraktur)", chars: "𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷0123456789" },
+      { name: "Готический жирный", chars: "𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟0123456789" },
+      { name: "Двойной контур (Double-Struck)", chars: "𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡" },
+      { name: "Печатная машинка (Monospace)", chars: "𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿" },
+      { name: "В кружочках (Circled)", chars: "ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ0①②③④⑤⑥⑦⑧⑨" },
+      { name: "В темных кругах", chars: "🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩⓿❶❷❸❹❺❻❼❽❾" },
+      { name: "В квадратах", chars: "🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉0123456789" },
+      { name: "Маленькие заглавные (Small Caps)", chars: "ABCDEFGHIJKLMNOPQRSTUVWXYZᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ0123456789" }
+    ];
+
+    const decorators = [
+      { name: "Подчеркнутый текст (работает для русских букв)", fn: t => t.split("").map(c => c === " " ? " " : c + "\u0332").join("") },
+      { name: "Зачеркнутый текст (работает для русских букв)", fn: t => t.split("").map(c => c === " " ? " " : c + "\u0336").join("") },
+      { name: "В волнах и слэшах", fn: t => t.split("").map(c => c === " " ? " " : c + "\u0334").join("") },
+      { name: "Разрядка пробелами", fn: t => t.split("").join(" ") },
+      { name: "Рамка с короной", fn: t => `♛ ${t} ♛` },
+      { name: "Крылья для ника", fn: t => `꧁༒☬ ${t} ☬༒꧂` },
+      { name: "Звездная рамка", fn: t => `★彡 ${t} 彡★` },
+      { name: "Стильные скобки", fn: t => `『 ${t} 』` },
+      { name: "Стрелки по краям", fn: t => `➤ ${t} ◄` },
+      { name: "Искрящийся стиль", fn: t => `✨ ${t} ✨` }
+    ];
+
+    function convertUnicode(text, targetChars) {
+      const targetArr = Array.from(targetChars);
+      return Array.from(text).map(ch => {
+        const idx = baseLatin.indexOf(ch);
+        return idx !== -1 && targetArr[idx] ? targetArr[idx] : ch;
+      }).join("");
+    }
+
+    function renderFonts() {
+      const val = document.getElementById("textInput").value || "Пример текста";
+      const container = document.getElementById("fontResults");
+      container.innerHTML = "";
+
+      const allVariants = [
+        ...unicodeMaps.map(m => ({ name: m.name, text: convertUnicode(val, m.chars) })),
+        ...decorators.map(d => ({ name: d.name, text: d.fn(val) }))
+      ];
+
+      allVariants.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "font-item";
+        div.innerHTML = `
+          <div>
+            <span class="font-label">${item.name}</span>
+            <div class="font-preview">${item.text}</div>
+          </div>
+          <button class="copy-btn">Скопировать</button>
+        `;
+        const btn = div.querySelector("button");
+        btn.addEventListener("click", () => {
+          navigator.clipboard.writeText(item.text);
+          btn.textContent = "Скопировано ✓";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = "Скопировать";
+            btn.classList.remove("copied");
+          }, 1500);
+        });
+        container.appendChild(div);
+      });
+    }
+
+    document.getElementById("textInput").addEventListener("input", renderFonts);
+    renderFonts();
+  </script>
+</body>
+</html>
