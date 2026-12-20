@@ -57,4 +57,10 @@ document.addEventListener("DOMContentLoaded", () => {
 })(window, document,'script','https://mc.yandex' + '.ru/metrika/tag.js?id=115227241', 'ym');
 
 ym(115227241, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+// Фавикон на все страницы
+const fav = document.createElement("link");
+fav.rel = "icon";
+fav.type = "image/svg+xml";
+fav.href = "/favicon.svg";
+document.head.appendChild(fav);
 
