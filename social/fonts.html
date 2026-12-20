@@ -96,6 +96,14 @@
       { name: "Маленькие заглавные (Small Caps)", chars: "ABCDEFGHIJKLMNOPQRSTUVWXYZᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ0123456789" }
     ];
 
+        const ruMaps = [
+      { name: "Псевдо-греческий (для русских букв)", from: "абвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ", to: "αбβгдεёжзийκλмнοπρстγфхцчшщъыьэюяΑБΒΓΔΕЁЖЗИЙΚΛΜΗΟΠΡΣΤΥΦΧЦЧШЩЪЫЬЭЮЯ" },
+      { name: "Необычный стилизованный (кириллица)", from: "абвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ", to: "ɑɓвгɗеёжзийκлмнѻпρстƴфхцчшщъыьэюяȺБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ" },
+      { name: "С точками над буквами (кириллица)", fn: t => t.split("").map(c => c === " " ? " " : c + "\u0307").join("") },
+      { name: "С тильдой сверху (кириллица)", fn: t => t.split("").map(c => c === " " ? " " : c + "\u0303").join("") },
+      { name: "В двойной рамке (кириллица)", fn: t => `『★ ${t} ★』` }
+    ];
+
     const decorators = [
       { name: "Подчеркнутый текст (работает для русских букв)", fn: t => t.split("").map(c => c === " " ? " " : c + "\u0332").join("") },
       { name: "Зачеркнутый текст (работает для русских букв)", fn: t => t.split("").map(c => c === " " ? " " : c + "\u0336").join("") },
@@ -122,10 +130,15 @@
       const container = document.getElementById("fontResults");
       container.innerHTML = "";
 
-      const allVariants = [
-        ...unicodeMaps.map(m => ({ name: m.name, text: convertUnicode(val, m.chars) })),
-        ...decorators.map(d => ({ name: d.name, text: d.fn(val) }))
-      ];
+     const allVariants = [
+  ...ruMaps.map(r => ({
+    name: r.name,
+    text: r.fn ? r.fn(val) : Array.from(val).map(ch => { const i = r.from.indexOf(ch); return i !== -1 ? Array.from(r.to)[i] : ch; }).join("")
+  })),
+  ...unicodeMaps.map(m => ({ name: m.name, text: convertUnicode(val, m.chars) })),
+  ...decorators.map(d => ({ name: d.name, text: d.fn(val) }))
+];
+
 
       allVariants.forEach(item => {
         const div = document.createElement("div");
