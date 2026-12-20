@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const isSubfolder = location.pathname.split("/").filter(Boolean).length > (location.hostname.includes("github.io") ? 1 : 0);
   const root = isSubfolder ? "../" : "./";
 
-  const BANNER_LINK = "https://vk.me";
+  const BANNER_LINK = "https://vk.me/znakomstva_rjadom";
   const BANNER_IMAGE = "";
 
   const header = document.getElementById("site-header");
