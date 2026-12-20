@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор самозанятого онлайн — расчет налога 4% и 6% | TOP-PORTAL</title>
+  <meta name="description" content="Бесплатный онлайн калькулятор налога для самозанятых (НПД). Узнайте сумму налога 4% или 6% и рассчитайте, сколько выставить клиенту, чтобы получить нужную сумму на руки.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .calc-group { margin-bottom: 16px; }
+    .calc-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .calc-input {
+      width: 100%; padding: 14px; font-size: 18px; font-weight: 700;
+      border: 2px solid var(--border); border-radius: var(--radius); outline: none;
+    }
+    .calc-input:focus { border-color: var(--primary); }
+    .radio-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .radio-btn {
+      padding: 12px; border: 2px solid var(--border); border-radius: 10px;
+      text-align: center; cursor: pointer; font-weight: 600; font-size: 14px;
+      background: var(--bg); transition: 0.15s;
+    }
+    .radio-btn.active {
+      border-color: var(--primary); background: rgba(37, 99, 235, 0.08); color: var(--primary);
+    }
+    .res-box {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-top: 18px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .res-item span { display: block; font-size: 13px; color: var(--muted); }
+    .res-item strong { font-size: 22px; color: var(--text); }
+    .res-item.accent strong { color: var(--primary); }
+    .related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .related-links a {
+      background: var(--bg); border: 1px solid var(--border); padding: 8px 14px;
+      border-radius: 8px; text-decoration: none; color: var(--text); font-size: 14px;
+    }
+    .related-links a:hover { border-color: var(--primary); color: var(--primary); }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <h1>Калькулятор налога самозанятого (НПД)</h1>
+    <p class="subtitle">Рассчитайте размер налога 4% или 6%, а также итоговую сумму чека для заказчика с учетом компенсации налога.</p>
+
+    <div class="tool-box">
+      <div class="calc-group">
+        <label>Что нужно посчитать?</label>
+        <div class="radio-row" id="modeSelect">
+          <div class="radio-btn active" data-mode="fromTotal">Налог с полученной суммы</div>
+          <div class="radio-btn" data-mode="toHand">Сумму в чек (хочу на руки)</div>
+        </div>
+      </div>
+
+      <div class="calc-group">
+        <label>От кого поступил платеж?</label>
+        <div class="radio-row" id="rateSelect">
+          <div class="radio-btn active" data-rate="0.04">От физлица (ставка 4%)</div>
+          <div class="radio-btn" data-rate="0.06">От ИП или ООО (ставка 6%)</div>
+        </div>
+      </div>
+
+      <div class="calc-group">
+        <label id="amountLabel">Сумма поступления от клиента (₽):</label>
+        <input type="number" id="amountInput" class="calc-input" value="10000" min="0" step="100">
+      </div>
+
+      <div class="res-box">
+        <div class="res-item">
+          <span>Сумма налога к уплате:</span>
+          <strong id="taxOut">400 ₽</strong>
+        </div>
+        <div class="res-item accent">
+          <span id="secondLabel">Чистыми на руки:</span>
+          <strong id="secondOut">9 600 ₽</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Баннер 300x250 -->
+    <div id="promo-slot"></div>
+
+    <article class="seo-text">
+      <h2>Как рассчитывается налог на профессиональный доход (НПД)</h2>
+      <p>Плательщики налога на профессиональный доход освобождены от НДФЛ и страховых взносов. Размер налога зависит от того, кто переводит деньги за товары или услуги:<br>
+         • <strong>4%</strong> — при получении оплаты от физических лиц;<br>
+         • <strong>6%</strong> — при получении оплаты от юридических лиц (ООО) и индивидуальных предпринимателей (ИП).</p>
+
+      <h2>Как правильно выставить счет, чтобы не потерять на налоге</h2>
+      <p>Если вы договорились с клиентом о чистой оплате «на руки», нельзя просто прибавить 4% или 6% к вашей сумме — иначе налог посчитается с уже увеличенного чека, и итоговая выплата окажется меньше. Наш калькулятор в режиме «Сумму в чек» делит желаемую сумму на <code>0.96</code> (для физлиц) или на <code>0.94</code> (для юрлиц), чтобы после уплаты налога у вас осталась ровно нужная сумма.</p>
+
+      <h2 style="margin-top: 20px;">Другие полезные инструменты</h2>
+      <div class="related-links">
+        <a href="../social/fonts.html">Генератор красивых шрифтов</a>
+        <a href="../text/counter.html">Подсчет символов и слов</a>
+        <a href="../generators/password.html">Генератор надежных паролей</a>
+      </div>
+    </article>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../assets/layout.js"></script>
+  <script>
+    let mode = "fromTotal";
+    let rate = 0.04;
+
+    const amountInput = document.getElementById("amountInput");
+    const amountLabel = document.getElementById("amountLabel");
+    const secondLabel = document.getElementById("secondLabel");
+    const taxOut = document.getElementById("taxOut");
+    const secondOut = document.getElementById("secondOut");
+
+    function formatRub(num) {
+      return num.toLocaleString("ru-RU", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " ₽";
+    }
+
+    function calculate() {
+      const val = parseFloat(amountInput.value) || 0;
+      if (mode === "fromTotal") {
+        const tax = val * rate;
+        const net = val - tax;
+        taxOut.textContent = formatRub(tax);
+        secondOut.textContent = formatRub(net);
+      } else {
+        const total = val / (1 - rate);
+        const tax = total - val;
+        taxOut.textContent = formatRub(tax);
+        secondOut.textContent = formatRub(total);
+      }
+    }
+
+    document.querySelectorAll("#modeSelect .radio-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#modeSelect .radio-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        mode = btn.dataset.mode;
+        if (mode === "fromTotal") {
+          amountLabel.textContent = "Сумма поступления от клиента (₽):";
+          secondLabel.textContent = "Чистыми на руки:";
+        } else {
+          amountLabel.textContent = "Желаемая сумма на руки (₽):";
+          secondLabel.textContent = "Нужно выставить в чеке:";
+        }
+        calculate();
+      });
+    });
+
+    document.querySelectorAll("#rateSelect .radio-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#rateSelect .radio-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        rate = parseFloat(btn.dataset.rate);
+        calculate();
+      });
+    });
+
+    amountInput.addEventListener("input", calculate);
+    calculate();
+  </script>
+</body>
+</html>
