@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор QR-кодов онлайн бесплатно — создать и скачать PNG | TOP-PORTAL</title>
+  <meta name="description" content="Бесплатный онлайн генератор QR-кодов для ссылок, ВК, Telegram, Wi-Fi и текста. Создайте QR-код нужного размера и скачайте картинку в формате PNG без регистрации.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .qr-inp { width: 100%; padding: 13px; font-size: 16px; border: 2px solid var(--border); border-radius: 10px; margin-bottom: 14px; outline: none; }
+    .qr-inp:focus { border-color: var(--primary); }
+    .qr-box { display: flex; flex-direction: column; align-items: center; gap: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+    #qrcode { background: #fff; padding: 12px; border-radius: 8px; }
+    .btn { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 11px 20px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .btn:hover { background: var(--primary-hover); }
+    .related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .related-links a { background: var(--bg); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; text-decoration: none; color: var(--text); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="container">
+    <h1>Генератор QR-кодов онлайн</h1>
+    <p class="subtitle">Вставьте любую ссылку (на сайт, группу ВК, канал Telegram) или текст — QR-код сгенерируется мгновенно, и его можно скачать в PNG.</p>
+
+    <div class="tool-box">
+      <input type="text" id="qrText" class="qr-inp" placeholder="Введите ссылку или текст..." value="https://top-portal.site">
+      <div class="qr-box">
+        <div id="qrcode"></div>
+        <button type="button" class="btn" id="dlBtn">Скачать QR-код (PNG)</button>
+      </div>
+    </div>
+
+    <div id="promo-slot"></div>
+
+    <article class="seo-text">
+      <h2>Где использовать бесплатные QR-коды</h2>
+      <p>QR-код позволяет мгновенно открыть ссылку на смартфоне через камеру без ручного ввода адреса. Генератор подходит для визиток, листовок, меню кафе, наклеек на товары, а также для быстрого перехода в группу ВКонтакте, чат или Telegram-канал.</p>
+      <h2 style="margin-top: 20px;">Другие полезные инструменты</h2>
+      <div class="related-links">
+        <a href="../social/fonts.html">Генератор красивых шрифтов</a>
+        <a href="../social/invisible-space.html">Невидимый пробел</a>
+        <a href="../text/translit.html">Перевод текста в транслит</a>
+      </div>
+    </article>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../assets/layout.js"></script>
+  <script src="https://cloudflare.com"></script>
+  <script>
+    const qrBox = document.getElementById("qrcode");
+    const qrInput = document.getElementById("qrText");
+    let qr = new QRCode(qrBox, { text: qrInput.value, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+
+    qrInput.addEventListener("input", () => {
+      const val = qrInput.value.trim() || " ";
+      qr.clear();
+      qr.makeCode(val);
+    });
+
+    document.getElementById("dlBtn").addEventListener("click", () => {
+      const canvas = qrBox.querySelector("canvas");
+      const img = qrBox.querySelector("img");
+      const link = document.createElement("a");
+      link.download = "qrcode.png";
+      link.href = canvas ? canvas.toDataURL("image/png") : img.src;
+      link.click();
+    });
+  </script>
+</body>
+</html>
