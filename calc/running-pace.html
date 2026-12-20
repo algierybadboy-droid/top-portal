@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор темпа и скорости бега онлайн — расчет мин/км и км/ч | TOP-PORTAL</title>
+  <meta name="description" content="Бесплатный онлайн калькулятор темпа бега (мин/км) и скорости (км/ч). Рассчитайте время на 5 км, 10 км, полумарафон и марафон с раскладкой по километрам.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .mode-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    @media (max-width: 600px) { .mode-row { grid-template-columns: 1fr; } }
+    .mode-btn {
+      padding: 11px 10px; border: 2px solid var(--border); border-radius: 10px;
+      background: var(--bg); font-weight: 600; font-size: 13px; cursor: pointer; text-align: center;
+    }
+    .mode-btn.active {
+      border-color: var(--primary); background: rgba(37, 99, 235, 0.08); color: var(--primary);
+    }
+    .field-block { margin-bottom: 16px; }
+    .field-block label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .preset-btn {
+      padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg); cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .num-input {
+      width: 100%; padding: 12px 14px; font-size: 17px; font-weight: 700;
+      border: 2px solid var(--border); border-radius: 10px; outline: none;
+    }
+    .num-input:focus { border-color: var(--primary); }
+    .time-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .time-inputs div { position: relative; }
+    .time-inputs span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .res-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-top: 18px;
+    }
+    .res-card span { display: block; font-size: 12px; color: var(--muted); }
+    .res-card strong { font-size: 22px; color: var(--primary); }
+    .splits-wrap { margin-top: 16px; max-height: 240px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+    .splits-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .splits-table th, .splits-table td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    .splits-table th { background: var(--bg); font-weight: 600; position: sticky; top: 0; }
+    .related-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .related-links a {
+      background: var(--bg); border: 1px solid var(--border); padding: 8px 14px;
+      border-radius: 8px; text-decoration: none; color: var(--text); font-size: 14px;
+    }
+    .related-links a:hover { border-color: var(--primary); color: var(--primary); }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <h1>Калькулятор темпа и скорости бега онлайн</h1>
+    <p class="subtitle">Рассчитайте средний темп (мин/км), скорость (км/ч), итоговое время финиша и раскладку по километрам для любой дистанции.</p>
+
+    <div class="tool-box">
+      <div class="mode-row" id="modeTabs">
+        <button class="mode-btn active" data-mode="pace">Узнать темп и скорость</button>
+        <button class="mode-btn" data-mode="time">Узнать время финиша</button>
+        <button class="mode-btn" data-mode="dist">Узнать дистанцию</button>
+      </div>
+
+      <div class="field-block" id="distBlock">
+        <label>Дистанция (км):</label>
+        <div class="presets">
+          <button type="button" class="preset-btn" data-km="1">1 км</button>
+          <button type="button" class="preset-btn" data-km="5">5 км</button>
+          <button type="button" class="preset-btn" data-km="10">10 км</button>
+          <button type="button" class="preset-btn" data-km="21.0975">Полумарафон (21.1)</button>
+          <button type="button" class="preset-btn" data-km="42.195">Марафон (42.2)</button>
+        </div>
+        <input type="number" id="distInput" class="num-input" value="10" min="0.1" step="0.1">
+      </div>
+
+      <div class="field-block" id="timeBlock">
+        <label>Время пробежки:</label>
+        <div class="time-inputs">
+          <div><span>Часы</span><input type="number" id="tHours" class="num-input" value="0" min="0" max="99"></div>
+          <div><span>Минуты</span><input type="number" id="tMins" class="num-input" value="50" min="0" max="59"></div>
+          <div><span>Секунды</span><input type="number" id="tSecs" class="num-input" value="0" min="0" max="59"></div>
+        </div>
+      </div>
+
+      <div class="field-block" id="paceBlock" style="display:none;">
+        <label>Целевой темп (на 1 км):</label>
+        <div class="time-inputs" style="grid-template-columns: 1fr 1fr;">
+          <div><span>Минуты на км</span><input type="number" id="pMins" class="num-input" value="5" min="0" max="59"></div>
+          <div><span>Секунды на км</span><input type="number" id="pSecs" class="num-input" value="0" min="0" max="59"></div>
+        </div>
+      </div>
+
+      <div class="res-grid">
+        <div class="res-card">
+          <span>Темп (мин/км):</span>
+          <strong id="resPace">5:00 /км</strong>
+        </div>
+        <div class="res-card">
+          <span>Скорость (км/ч):</span>
+          <strong id="resSpeed">12.00 км/ч</strong>
+        </div>
+        <div class="res-card">
+          <span>Итоговое время:</span>
+          <strong id="resTime">00:50:00</strong>
+        </div>
+        <div class="res-card">
+          <span>Дистанция:</span>
+          <strong id="resDist">10.00 км</strong>
+        </div>
+      </div>
+
+      <div class="splits-wrap" id="splitsWrap">
+        <table class="splits-table">
+          <thead>
+            <tr><th>Километр</th><th>Время на отметке</th></tr>
+          </thead>
+          <tbody id="splitsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Баннер 300x250 -->
+    <div id="promo-slot"></div>
+
+    <article class="seo-text">
+      <h2>Чем отличается темп бега от скорости</h2>
+      <p>В беговом спорте и фитнес-трекерах (Strava, Garmin, Zepp, Nike Run Club) основным показателем интенсивности является <strong>темп</strong> — количество минут и секунд, за которое спортсмен пробегает один километр (мин/км). Чем меньше эта цифра, тем быстрее бежит человек. <strong>Скорость</strong> (км/ч) показывает, сколько километров бегун преодолеет за один час при сохранении текущего ритма.</p>
+
+      <h2>Ориентировочный темп для популярных дистанций</h2>
+      <p>• <strong>Темп 6:00 мин/км (10 км/ч):</strong> комфортный оздоровительный бег трусцой; 5 км за 30 минут, 10 км за 1 час.<br>
+         • <strong>Темп 5:00 мин/км (12 км/ч):</strong> уверенный любительский уровень; 10 км за 50 минут, полумарафон за 1 час 45 минут.<br>
+         • <strong>Темп 4:00 мин/км (15 км/ч):</strong> высокий спортивный разряд; 10 км за 40 минут, марафон быстрее 2 часов 50 минут.</p>
+
+      <h2 style="margin-top: 20px;">Другие полезные инструменты</h2>
+      <div class="related-links">
+        <a href="../calc/self-employed.html">Калькулятор самозанятого</a>
+        <a href="../text/counter.html">Подсчет символов и слов</a>
+        <a href="../generators/password.html">Генератор надежных паролей</a>
+      </div>
+    </article>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../assets/layout.js"></script>
+  <script>
+    let currentMode = "pace";
+
+    const distInput = document.getElementById("distInput");
+    const tHours = document.getElementById("tHours");
+    const tMins = document.getElementById("tMins");
+    const tSecs = document.getElementById("tSecs");
+    const pMins = document.getElementById("pMins");
+    const pSecs = document.getElementById("pSecs");
+
+    function pad(n) { return String(Math.floor(n)).padStart(2, "0"); }
+
+    function formatHMS(totalSec) {
+      if (!isFinite(totalSec) || totalSec < 0) return "00:00:00";
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = Math.round(totalSec % 60);
+      return `${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
+
+    function formatPace(secPerKm) {
+      if (!isFinite(secPerKm) || secPerKm <= 0) return "0:00 /км";
+      const m = Math.floor(secPerKm / 60);
+      const s = Math.round(secPerKm % 60);
+      if (s === 60) return `${m + 1}:00 /км`;
+      return `${m}:${pad(s)} /км`;
+    }
+
+    function updateCalc() {
+      let dist = parseFloat(distInput.value) || 0;
+      let totalTimeSec = (parseInt(tHours.value) || 0) * 3600 + (parseInt(tMins.value) || 0) * 60 + (parseInt(tSecs.value) || 0);
+      let paceSec = (parseInt(pMins.value) || 0) * 60 + (parseInt(pSecs.value) || 0);
+
+      if (currentMode === "pace") {
+        paceSec = dist > 0 ? totalTimeSec / dist : 0;
+      } else if (currentMode === "time") {
+        totalTimeSec = dist * paceSec;
+      } else if (currentMode === "dist") {
+        dist = paceSec > 0 ? totalTimeSec / paceSec : 0;
+      }
+
+      const speedKmh = paceSec > 0 ? 3600 / paceSec : 0;
+
+      document.getElementById("resPace").textContent = formatPace(paceSec);
+      document.getElementById("resSpeed").textContent = speedKmh.toFixed(2) + " км/ч";
+      document.getElementById("resTime").textContent = formatHMS(totalTimeSec);
+      document.getElementById("resDist").textContent = dist.toFixed(2) + " км";
+
+      // Таблица сплитов по километрам (до 50 км)
+      const tbody = document.getElementById("splitsBody");
+      tbody.innerHTML = "";
+      const fullKms = Math.min(Math.floor(dist), 50);
+      for (let km = 1; km <= fullKms; km++) {
+        const tr = document.createElement("tr");
